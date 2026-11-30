@@ -11,8 +11,7 @@ const Rad{T} = Quantity{T,NoDims,typeof(rad)}
 """
     aslen(x)
 
-Adds meter unit if the argument is not a quantity
-with length unit, otherwise, returns `x` as is.
+Returns `x` with length unit. Raw numbers are converted to meters.
 """
 aslen(x::Len) = x
 aslen(x::Number) = x * m
@@ -21,8 +20,7 @@ aslen(::Quantity) = throw(ArgumentError("invalid length unit"))
 """
     asmet(x)
 
-Return `x` if it is in meters, add the meter unit if it is a number,
-and throw an error otherwise.
+Returns `x` with meter unit. Raw numbers are converted to meters.
 """
 asmet(x::Met) = x
 asmet(x::Number) = x * m
@@ -31,8 +29,7 @@ asmet(::Quantity) = error("invalid unit, please pass a value in meters")
 """
     asdeg(x)
 
-Return `x` if it is in degrees, add the degree unit if it is a number,
-and throw an error otherwise.
+Returns `x` with degree unit. Raw numbers are converted to degrees.
 """
 asdeg(x::Deg) = x
 asdeg(x::Number) = x * °
