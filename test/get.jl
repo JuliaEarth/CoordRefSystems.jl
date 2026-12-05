@@ -21,7 +21,7 @@
     CoordRefSystems.shift(TransverseMercator{0.9996,0.0°,NZGD2000}, lonₒ=173.0°, xₒ=1600000.0m, yₒ=10000000.0m),
     EPSG{2193}
   )
-  gettest(CoordRefSystems.shift(Albers{45.0°,50.0°,58.5°,NAD83}, lonₒ=-126.0°, yₒ=1000000.0m), EPSG{3005})
+  gettest(CoordRefSystems.shift(Albers{45.0°,50.0°,58.5°,NAD83}, lonₒ=-126.0°, xₒ=1000000.0m), EPSG{3005})
   gettest(stereosouth(71.0°), EPSG{3031})
   gettest(
     CoordRefSystems.shift(LambertAzimuthal{52.0°,ETRFLatest}, lonₒ=10.0°, xₒ=4321000.0m, yₒ=3210000.0m),
@@ -124,6 +124,12 @@
   gettest(WinkelTripel{WGS84Latest}, ESRI{54042})
   gettest(CoordRefSystems.Orthographic{CoordRefSystems.SphericalMode,90°,WGS84Latest}, ESRI{102035})
   gettest(CoordRefSystems.Orthographic{CoordRefSystems.SphericalMode,-90°,WGS84Latest}, ESRI{102037})
+
+  # false origin for BC Albers
+  let CRS = CoordRefSystems.get(EPSG{3005})
+    c = convert(CRS, LatLon{NAD83}(T(45), T(-126)))
+    @test isapprox(c, CRS(T(1000000), T(0)))
+  end
 
   # polar stereographic helpers
   # the hemisphere sets the pole, only the magnitude of the latitude is used
