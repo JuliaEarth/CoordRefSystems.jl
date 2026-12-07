@@ -1641,6 +1641,14 @@
       c3 = convert(LatLon{NAD83}, c2)
       @test isapprox(c3, c1)
 
+      # false origin for BC Albers
+      Albers126 = CoordRefSystems.shift(Albers{45.0°,50.0°,58.5°,NAD83}, lonₒ=-126.0°, xₒ=1000000.0m)
+      c1 = LatLon{NAD83}(T(45), T(-126))
+      c2 = convert(Albers126, c1)
+      @test isapprox(c2, Albers126(T(1000000), T(0)))
+      c3 = convert(LatLon{NAD83}, c2)
+      @test isapprox(c3, c1)
+
       # type stability
       c1 = LatLon{NAD83}(T(45), T(90))
       c2 = AlbersUS(-T(7.231430540202629e6), T(1.1853758709623523e7))
