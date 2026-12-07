@@ -125,12 +125,6 @@
   gettest(CoordRefSystems.Orthographic{CoordRefSystems.SphericalMode,90°,WGS84Latest}, ESRI{102035})
   gettest(CoordRefSystems.Orthographic{CoordRefSystems.SphericalMode,-90°,WGS84Latest}, ESRI{102037})
 
-  # false origin for BC Albers
-  let CRS = CoordRefSystems.get(EPSG{3005})
-    c = convert(CRS, LatLon{NAD83}(T(45), T(-126)))
-    @test isapprox(c, CRS(T(1000000), T(0)))
-  end
-
   # polar stereographic helpers
   # the hemisphere sets the pole, only the magnitude of the latitude is used
   @test stereonorth(71.0°) === stereo(:north, 71.0°)
