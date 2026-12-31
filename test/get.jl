@@ -14,7 +14,7 @@
     EPSG{2157}
   )
   gettest(
-    CoordRefSystems.shift(TransverseMercator{0.9993,0.0°,ETRF{2000}}, lonₒ=19.0°, xₒ=500000.0m, yₒ=-5300000.0m),
+    CoordRefSystems.shift(TransverseMercator{0.9993,0.0°,ETRFLatest}, lonₒ=19.0°, xₒ=500000.0m, yₒ=-5300000.0m),
     EPSG{2180}
   )
   gettest(
